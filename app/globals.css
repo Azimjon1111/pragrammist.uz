@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════════
+   pragrammist.uz — neon / cyber dizayn tizimi
+   Rang va tipografika taqdimot (PDF) uslubidan olingan:
+   to'q siyoh-binafsha fon, neon pushti sarlavhalar, elektr binafsha
+   aksentlar, qiya (italic) kengaytirilgan display shrift.
+   ══════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Fonlar ────────────────────────────────── */
+  --color-bg: #0a0118;
+  --color-bg-2: #150733;
+  --color-bg-3: #1e0a42;
+  --color-panel: #17082f;
+
+  /* ── Chiziqlar ─────────────────────────────── */
+  --color-line: rgba(196, 132, 252, 0.16);
+  --color-line-strong: rgba(244, 114, 182, 0.38);
+
+  /* ── Neon brend ranglari ───────────────────── */
+  --color-neon: #ff4fb0; /* asosiy neon pushti */
+  --color-neon-soft: #f9a8d4; /* sarlavha pushtisi */
+  --color-neon-dim: rgba(255, 79, 176, 0.14);
+  --color-violet: #8b5cf6; /* elektr binafsha */
+  --color-violet-deep: #5b21b6;
+  --color-violet-dim: rgba(139, 92, 246, 0.16);
+  --color-magenta: #d6249f;
+  --color-cyan: #22d3ee;
+
+  /* ── Matn ──────────────────────────────────── */
+  --color-foreground: #ffffff;
+  --color-secondary: #cbb8e9;
+  --color-tertiary: #9280b5;
+
+  /* ── Tipografika ───────────────────────────── */
+  --font-display: var(--font-exo), "Arial Black", sans-serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+
+  /* ── Radius ────────────────────────────────── */
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+
+  /* ── Motion ────────────────────────────────── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-neon);
+    color: #0a0118;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-neon);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+}
+
+@layer components {
+  /* Neon yorqin matn — taqdimotdagi pushti sarlavha effekti */
+  .neon-text {
+    color: var(--color-neon-soft);
+    text-shadow:
+      0 0 6px rgba(255, 79, 176, 0.55),
+      0 0 22px rgba(255, 79, 176, 0.35),
+      0 0 48px rgba(255, 79, 176, 0.2);
+  }
+
+  .neon-line {
+    box-shadow:
+      0 0 8px rgba(255, 79, 176, 0.6),
+      0 0 20px rgba(255, 79, 176, 0.3);
+  }
+
+  /* Yon burchagi kesilgan panel — slaydlardagi burchakli shakl */
+  .clip-corner {
+    clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
+  }
+
+  .clip-corner-sm {
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+
+  /* Shisha panel */
+  .glass {
+    background: linear-gradient(
+      145deg,
+      rgba(139, 92, 246, 0.12),
+      rgba(255, 79, 176, 0.05) 55%,
+      rgba(10, 1, 24, 0.4)
+    );
+    border: 1px solid var(--color-line);
+    backdrop-filter: blur(10px);
+  }
+
+  /* Gradient tugma */
+  .btn-neon {
+    background: linear-gradient(100deg, #d6249f 0%, #8b5cf6 100%);
+    box-shadow:
+      0 8px 26px -8px rgba(214, 36, 159, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition:
+      transform 0.25s var(--ease-out-expo),
+      box-shadow 0.25s var(--ease-out-expo),
+      filter 0.25s var(--ease-out-expo);
+  }
+
+  .btn-neon:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+    box-shadow:
+      0 14px 34px -8px rgba(255, 79, 176, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+
+  /* Fon setkasi — slaydlardagi perspektiv panjara */
+  .grid-floor {
+    background-image:
+      linear-gradient(rgba(255, 79, 176, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 79, 176, 0.14) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(to bottom, transparent, #000 45%, transparent);
+  }
+
+  /* Nuqtali naqsh — taqdimotdagi diagonal nuqtalar */
+  .dot-mesh {
+    background-image: radial-gradient(rgba(214, 36, 159, 0.5) 1.2px, transparent 1.2px);
+    background-size: 12px 12px;
+  }
+
+  /* Maqola matni */
+  .prose-neon {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    color: var(--color-secondary);
+  }
+
+  .prose-neon h2 {
+    margin-top: 2.75rem;
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+    color: #fff;
+  }
+
+  .prose-neon h3 {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+    color: var(--color-neon-soft);
+  }
+
+  .prose-neon p {
+    margin-bottom: 1.1rem;
+  }
+
+  .prose-neon strong {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .prose-neon a {
+    color: var(--color-neon-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Animatsiyalar */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+.animate-pulse-glow {
+  animation: pulse-glow 3.5s ease-in-out infinite;
+}
+.animate-rise-in {
+  animation: rise-in 0.7s var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
